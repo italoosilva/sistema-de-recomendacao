@@ -20,7 +20,7 @@ int organizarDados(char *caminho, Lista *dados) {
 
     fscanf(arquivo, "%*[^\n]");
 
-    while (fscanf(arquivo, " %*[^,], %19[^,],%19[^,],%199[^\r\n]",
+       while (fscanf(arquivo, " %*[^,], %19[^,],%19[^,],%199[^\r\n]",
                   cod_cliente, cod_produto, nome_produto) == 3) {
 
         if (dados->indices_clientes.find(cod_cliente) == dados->indices_clientes.end()) {
@@ -42,7 +42,6 @@ int organizarDados(char *caminho, Lista *dados) {
             lista.push_back(ind_produto);
         }
     }
-
     fclose(arquivo);
     return 1;
 
@@ -54,5 +53,5 @@ int gerarLista(Lista *dados, char *codCliente) {
         return -1;
     }
     
-    return dados->indices_clientes[codCliente];;
+    return dados->indices_clientes[codCliente];
 }
