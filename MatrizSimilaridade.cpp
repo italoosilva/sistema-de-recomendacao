@@ -35,7 +35,9 @@ int CalcularSimilaridade(MatrizSimilaridade *matriz, Lista *listaCompras, int al
         matrizCSR csrA;
         matrizCSR csrC;
         matriz->S = matrizCSR();
-        criaComprasCSR(listaCompras, &csrA);
+        
+        vector<vector<int>> densa = criaComprasDensa(listaCompras);
+        criaComprasCSR(listaCompras, densa, &csrA);;
         criaInterseccaoCSR(&csrA, &csrC);
         criaSimilaridadeCSR(&csrA, &csrC, &matriz->S);
         return 1;

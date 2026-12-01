@@ -4,24 +4,35 @@
 #include <algorithm>
 using namespace std;
 
-void criaComprasCSR(Lista *dados, matrizCSR *A) {
+vector<vector<int>> criaComprasDensa(Lista *dados) {
+    int linhas = dados->clientes.size();
+    int colunas = dados->produtos.size();
+
+    vector<vector<int>> MatrizComprasDensa(linhas, vector<int>(colunas,0));
+
+    for (int i = 0; i<linhas; i++) {
+        for (int p : dados->comprasCliente[i]) {
+            MatrizComprasDensa[i][p] = 1;
+        }
+    }
+    return MatrizComprasDensa;
+}
+
+void criaComprasCSR(Lista *dados, const vector<vector<int>> &MatrizComprasDensa, matrizCSR *A) {
     int cont = 0;
     A->row_ptr.push_back(cont);
 
-    for (int i=0; i < dados->clientes.size(); i++) {
-        vector<int> comprasClieteOrdenada;
+    int linhas = dados->clientes.size();
+    int colunas = dados->produtos.size();
 
-        for (int x : dados->comprasCliente[i]) {
-            comprasClieteOrdenada.push_back(x);
-        }
+    for (int i=0; i < linhas; i++) {;
+        for (int j=0; j<colunas;j++) {
 
-        sort(comprasClieteOrdenada.begin(), comprasClieteOrdenada.end());
-
-        for (int p : comprasClieteOrdenada) {
-            cont++;
-
-            A->col_index.push_back(p);
-            A->values.push_back(1);
+            if (MatrizComprasDensa[i][j] != 0) {
+                A->col_index.push_back(j);
+                A->values.push_back(1);
+                cont++;
+            }
         }
         A->row_ptr.push_back(cont);
     }

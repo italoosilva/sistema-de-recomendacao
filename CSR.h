@@ -10,7 +10,8 @@ typedef struct {
     std::vector<int> row_ptr;
 } matrizCSR;
 
-void criaComprasCSR(Lista *dados, matrizCSR *A);
+std::vector<std::vector<int>> criaComprasDensa(Lista *dados);
+void criaComprasCSR(Lista *dados, const std::vector<std::vector<int>> &MatrizComprasDensa, matrizCSR *A);
 void criaInterseccaoCSR(matrizCSR *A, matrizCSR *C);
 void criaSimilaridadeCSR(matrizCSR *A, matrizCSR *C, matrizCSR *S);
 
