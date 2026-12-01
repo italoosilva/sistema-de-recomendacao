@@ -162,16 +162,20 @@ void teste5(Lista *dados) {
         matrizCSR C;
         matrizCSR S;
         inicio = clock();
-        criaComprasCSR(&listaReduzida, &A);
+
+        vector<vector<int>> densa = criaComprasDensa(&listaReduzida);
+        criaComprasCSR(&listaReduzida, densa, &A);
         criaInterseccaoCSR(&A, &C);
         criaSimilaridadeCSR(&A, &C, &S);
         fim = clock();
         double tempoCSR = double(fim - inicio) / CLOCKS_PER_SEC;
 
-        double memoriaPadrao = (double)n * n * sizeof(double);
-        double memoriaCSR = S.values.size() * sizeof(double);
-        memoriaCSR += S.col_index.size() * sizeof(int);
-        memoriaCSR += S.row_ptr.size() * sizeof(int);
+        int m = listaReduzida.produtos.size();
+
+        double memoriaPadrao = (double)n * m * sizeof(int) + (double)n * n * sizeof(double);
+        double memoriaCSR = (A.values.size() + S.values.size()) * sizeof(double);
+        memoriaCSR += (A.col_index.size() + S.col_index.size()) * sizeof(int);
+        memoriaCSR += (A.row_ptr.size() + S.row_ptr.size()) * sizeof(int);
 
         printf("%8d %11.4f %11.4f %15.0f %15.0f\n", n, tempoPadrao, tempoCSR, memoriaPadrao, memoriaCSR);
 
