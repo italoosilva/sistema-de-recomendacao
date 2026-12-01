@@ -1,7 +1,14 @@
-dados/*
-
 *
+!*/
 !*.*
+!integracao/
+
+dados/*
+.venv/
+.vscode/
+__pycache__/
+build/
+*.so
 *.o
 *.obj
 *.exe
