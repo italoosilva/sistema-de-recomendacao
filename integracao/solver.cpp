@@ -11,17 +11,17 @@
 using namespace std;
 namespace py = pybind11;
 
-Lista montarLista(const vector<list<int>> &compras, int numProdutos) {
+Lista montarLista(const vector<list<int>> &compras, const vector<string> &produtos) {
     Lista lista;
-    lista.clientes.assign(compras.size(), "");
-    lista.produtos.assign(numProdutos, "");
+    lista.clientes.resize(compras.size());
+    lista.produtos.resize(produtos.size());
     lista.comprasCliente = compras;
     return lista;
 }
 
 
-vector<vector<double>> calcularSimilaridadePy(const vector<list<int>> &compras, int numProdutos, int algoritmo) {
-    Lista lista = montarLista(compras, numProdutos);
+vector<vector<double>> calcularSimilaridadePy(const vector<list<int>> &compras, const vector<string> &produtos, int algoritmo) {
+    Lista lista = montarLista(compras, produtos);
 
     MatrizSimilaridade matriz;
     CalcularSimilaridade(&matriz, &lista, algoritmo);
@@ -30,19 +30,19 @@ vector<vector<double>> calcularSimilaridadePy(const vector<list<int>> &compras, 
 }
 
 
-vector<int> recomendarProdutosPy(const vector<list<int>> &compras, int numProdutos, int cliente, int k, int algoritmo) {
-    Lista lista = montarLista(compras, numProdutos);
+vector<int> recomendarProdutosPy(const vector<list<int>> &compras, const vector<string> &produtos, int cliente, int k, int algoritmo) {
+    Lista lista = montarLista(compras, produtos);
 
     MatrizSimilaridade matriz;
     CalcularSimilaridade(&matriz, &lista, algoritmo);
 
     vector<Produto> ranking = recomendarProdutos(&matriz, &lista, cliente, k);
 
-    vector<int> produtos;
+    vector<int> ind_produtos;
     for (Produto p : ranking) {
-        produtos.push_back(p.produto);
+        ind_produtos.push_back(p.produto);
     }
-    return produtos;
+    return ind_produtos;
 }
 
 
@@ -53,13 +53,13 @@ PYBIND11_MODULE(sistema_de_recomendacao, m) {
  m.def("calcular_similaridade", 
     &calcularSimilaridadePy,
     py::arg("compras"),
-    py::arg("num_produtos"),
+    py::arg("produtos"),
     py::arg("algoritmo") = 0);
 
 m.def("recomendar_produtos", 
     &recomendarProdutosPy,
     py::arg("compras"),
-    py::arg("num_produtos"),
+    py::arg("produtos"),
     py::arg("cliente"),
     py::arg("k"),
     py::arg("algoritmo") = 0);

@@ -65,7 +65,7 @@ def teste2(Clientes, Produtos, ComprasClientes, ClienteMap, algoritmo):
         print("Neste teste use o algoritmo 0 ou 1")
         return
 
-    S = sistema_de_recomendacao.calcular_similaridade(ComprasClientes, len(Produtos), algoritmo)
+    S = sistema_de_recomendacao.calcular_similaridade(ComprasClientes, Produtos, algoritmo)
 
     for k in range(3):
         
@@ -106,7 +106,7 @@ def teste3(Produtos, ComprasClientes, ClienteMap, algoritmo):
 
         i = ClienteMap[codigo]
         recomendados = sistema_de_recomendacao.recomendar_produtos(
-            ComprasClientes, len(Produtos), i, 10, algoritmo)
+            ComprasClientes, Produtos, i, 10, algoritmo)
 
         print(f"Produtos recomendados para {codigo}:")
         numero = 1
@@ -128,12 +128,12 @@ def teste4(Produtos, ComprasClientes):
         parte = ComprasClientes[:n]
 
         inicio = time.process_time()
-        S0 = sistema_de_recomendacao.calcular_similaridade(parte, len(Produtos), 0)
+        S0 = sistema_de_recomendacao.calcular_similaridade(parte, Produtos, 0)
         fim = time.process_time()
         tempoPadrao = fim - inicio
 
         inicio = time.process_time()
-        S1 = sistema_de_recomendacao.calcular_similaridade(parte, len(Produtos), 1)
+        S1 = sistema_de_recomendacao.calcular_similaridade(parte, Produtos, 1)
         fim = time.process_time()
         tempoAdaptado = fim - inicio
 
